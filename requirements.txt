@@ -1,0 +1,4 @@
+PyMuPDF>=2.0
+pdf2docx==0.5.8
+pywebview>=5.0
+pythonnet>=3.0; sys_platform == "win32"

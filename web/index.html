@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF 工具箱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">PDF</div>
+    <div>
+      <h1>PDF 工具箱</h1>
+      <p>压缩 · 合并 · 转 Word — 全部在本机完成,文件不会上传</p>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="compress">压缩 PDF</button>
+  <button class="tab" data-tab="merge">合并 PDF</button>
+  <button class="tab" data-tab="word">PDF 转 Word</button>
+</nav>
+
+<main>
+  <section class="panel active" id="panel-compress">
+    <div class="dropzone" data-kind="compress">
+      <div class="dz-icon">＋</div>
+      <div class="dz-title">把 PDF 拖到这里,或<b>点击选择文件</b></div>
+      <div class="dz-sub">可选多个文件,一次批量压缩</div>
+    </div>
+    <ul class="filelist" id="list-compress"></ul>
+    <div class="card">
+      <div class="card-title">压缩强度</div>
+      <div class="levels" id="levels"></div>
+    </div>
+    <div class="outdir">
+      输出位置:<span class="outdir-text" id="outdir-compress">与原文件相同的文件夹</span>
+      <button class="link" data-pick="compress">更改</button>
+      <button class="link hidden" data-clear="compress">恢复默认</button>
+    </div>
+    <div class="actions">
+      <button class="primary" id="run-compress">开始压缩</button>
+    </div>
+    <div class="results" id="res-compress"></div>
+  </section>
+
+  <section class="panel" id="panel-merge">
+    <div class="dropzone" data-kind="merge">
+      <div class="dz-icon">＋</div>
+      <div class="dz-title">把要合并的 PDF 拖到这里,或<b>点击选择文件</b></div>
+      <div class="dz-sub">按列表顺序合并,可调整顺序,也可只取每个文件的某些页</div>
+    </div>
+    <ul class="filelist" id="list-merge"></ul>
+    <div class="outdir">
+      输出位置:<span class="outdir-text" id="outdir-merge">与原文件相同的文件夹</span>
+      <button class="link" data-pick="merge">更改</button>
+      <button class="link hidden" data-clear="merge">恢复默认</button>
+    </div>
+    <div class="actions">
+      <button class="primary" id="run-merge">合并为一个 PDF</button>
+    </div>
+    <div class="results" id="res-merge"></div>
+  </section>
+
+  <section class="panel" id="panel-word">
+    <div class="dropzone" data-kind="word">
+      <div class="dz-icon">＋</div>
+      <div class="dz-title">把一个 PDF 拖到这里,或<b>点击选择文件</b></div>
+      <div class="dz-sub">转成可编辑的 Word(.docx)文件</div>
+    </div>
+    <ul class="filelist" id="list-word"></ul>
+    <div class="card">
+      <div class="card-title">页码范围 <span class="muted">(可留空,表示全部页面)</span></div>
+      <input class="text-input" id="pages-word" placeholder="例如:1-3,5">
+    </div>
+    <div class="outdir">
+      输出位置:<span class="outdir-text" id="outdir-word">与原文件相同的文件夹</span>
+      <button class="link" data-pick="word">更改</button>
+      <button class="link hidden" data-clear="word">恢复默认</button>
+    </div>
+    <div class="actions">
+      <button class="primary" id="run-word">转换为 Word</button>
+    </div>
+    <div class="results" id="res-word"></div>
+  </section>
+</main>
+
+<footer>文件只在本机处理,不会上传到网络。</footer>
+
+<div class="progress hidden" id="progress">
+  <div class="bar"><div class="fill" id="progress-fill"></div></div>
+  <span id="progress-label"></span>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
